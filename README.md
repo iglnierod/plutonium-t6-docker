@@ -1,16 +1,15 @@
 # Plutonium T6 Docker Server
 
+[![Plutonium](https://img.shields.io/badge/Plutonium-T6-7C3AED?logo=react&logoColor=white)](https://plutonium.pw/)
 [![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
-[![Linux](https://img.shields.io/badge/Linux-supported-FCC624?logo=linux&logoColor=black)](https://www.linux.org/)
+[![Linux](https://img.shields.io/badge/Linux-supported-2EA043?logo=linux&logoColor=white)](https://www.linux.org/)
 [![Windows Docker Desktop](https://img.shields.io/badge/Windows-Docker%20Desktop-0078D4?logo=windows&logoColor=white)](https://www.docker.com/products/docker-desktop/)
-[![DockerHub](https://img.shields.io/badge/DockerHub-image-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/TU_USUARIO_DOCKERHUB/plutonium-t6-server)
-[![GitHub release](https://img.shields.io/github/v/release/TU_USUARIO_GITHUB/plutonium-t6-docker?logo=github)](https://github.com/TU_USUARIO_GITHUB/plutonium-t6-docker/releases)
+[![DockerHub](https://img.shields.io/badge/DockerHub-image-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/iglnierod/plutonium-t6-server)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Badges by Shields.io](https://img.shields.io/badge/badges-shields.io-brightgreen)](https://shields.io/)
 
 Docker-based runner for **Plutonium T6 / Call of Duty: Black Ops II dedicated servers**.
 
-This project helps you run Plutonium T6 servers on Linux or Docker-compatible systems using Wine, Docker and Docker Compose.
+This project helps you run Plutonium T6 dedicated servers on Linux or Docker-compatible systems using Wine, Docker and Docker Compose.
 
 It is designed to make the setup faster, cleaner and easier to reproduce.
 
@@ -51,7 +50,6 @@ This repository only provides:
 - Wine-based isolated runtime
 - Configurable server key, port and config file
 - Optional custom `gamesettings`
-- Optional GSC scripts support
 - Works well for private servers with friends
 - Can be adapted for public servers
 - No Plutonium or game files included
@@ -107,7 +105,13 @@ Usually this comes from your local Plutonium app data folder.
 
 You need your own Plutonium server key.
 
-Place it in your `.env` file.
+Create or view your keys here:
+
+```txt
+https://platform.plutonium.pw/serverkeys
+```
+
+Place the key in your `.env` file.
 
 ---
 
@@ -152,7 +156,7 @@ plutonium-t6-docker/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/TU_USUARIO_GITHUB/plutonium-t6-docker.git
+git clone https://github.com/iglnierod/plutonium-t6-docker.git
 cd plutonium-t6-docker
 ```
 
@@ -176,6 +180,12 @@ SERVER_PORT_ZM=4977
 ```
 
 Replace `CHANGE_ME` with your own Plutonium server keys.
+
+You can create or view your server keys here:
+
+```txt
+https://platform.plutonium.pw/serverkeys
+```
 
 ---
 
@@ -403,45 +413,242 @@ set sv_maprotation "execgts tdm.cfg map mp_raid map mp_hijacked map mp_village m
 
 ---
 
+## Game settings examples
+
+The `gamesettings` folder allows you to define reusable game mode configs.
+
+Recommended structure:
+
+```txt
+servers/t6mp-basic/
+├── dedicated.cfg
+└── gamesettings/
+    ├── dm.cfg
+    ├── tdm.cfg
+    ├── sas.cfg
+    ├── oic.cfg
+    └── gun.cfg
+```
+
+---
+
+### `gamesettings/dm.cfg`
+
+Free-for-all
+
+```cfg
+// Plutonium T6 - Free-for-all
+
+execgts gamesettings_default.cfg
+execgts gamesettings_dm.cfg
+set_gametype dm
+
+gts prematchperiod 15
+gts preroundperiod 5
+
+gts timelimit 10
+gts scorelimit 30
+
+gts allowSpectating 1
+gts spectateType 1
+gts allowFinalKillcam 1
+
+gts loadoutKillstreaksEnabled 1
+gts perksEnabled 1
+gts disableweapondrop 0
+gts allowHitMarkers 2
+```
+
+---
+
+### `gamesettings/tdm.cfg`
+
+Team Deathmatch
+
+```cfg
+// Plutonium T6 - Team Deathmatch
+
+execgts gamesettings_default.cfg
+execgts gamesettings_tdm.cfg
+set_gametype tdm
+
+gts prematchperiod 15
+gts preroundperiod 5
+
+gts timelimit 10
+gts scorelimit 75
+
+gts allowSpectating 1
+gts spectateType 1
+gts allowFinalKillcam 1
+
+gts loadoutKillstreaksEnabled 1
+gts perksEnabled 1
+gts disableweapondrop 0
+gts allowHitMarkers 2
+```
+
+---
+
+### `gamesettings/sas.cfg`
+
+Sticks and Stones
+
+```cfg
+// Plutonium T6 - Sticks and Stones
+
+execgts gamesettings_default.cfg
+execgts gamesettings_sas.cfg
+set_gametype sas
+
+gts prematchperiod 15
+gts preroundperiod 5
+
+gts timelimit 10
+gts scorelimit 1500
+
+// Setback weapon:
+// 0 = None
+// 1 = Combat Axe
+// 2 = Crossbow
+// 3 = Ballistic Knife
+gts gunSelection 1
+
+// Points lost when killed by setback weapon
+gts setbacks 0
+
+gts pointsPerPrimaryKill 10
+gts pointsPerSecondaryKill 10
+gts pointsPerPrimaryGrenadeKill 5
+gts pointsPerMeleeKill 5
+
+gts allowSpectating 1
+gts spectateType 1
+gts allowFinalKillcam 1
+gts forceradar 1
+```
+
+---
+
+### `gamesettings/oic.cfg`
+
+One in the Chamber
+
+```cfg
+// Plutonium T6 - One in the Chamber
+
+execgts gamesettings_default.cfg
+execgts gamesettings_oic.cfg
+set_gametype oic
+
+gts prematchperiod 15
+gts preroundperiod 5
+
+gts timelimit 10
+gts scorelimit 0
+
+gts playerNumlives 3
+gts pointsPerWeaponKill 10
+gts pointsPerMeleeKill 10
+gts pointsForSurvivalBonus 5
+
+gts allowSpectating 1
+gts spectateType 1
+gts allowFinalKillcam 1
+gts forceradar 1
+```
+
+---
+
+### `gamesettings/gun.cfg`
+
+Gun Game
+
+```cfg
+// Plutonium T6 - Gun Game
+
+execgts gamesettings_default.cfg
+execgts gamesettings_gun.cfg
+set_gametype gun
+
+gts prematchperiod 15
+gts preroundperiod 5
+
+gts timelimit 10
+gts scorelimit 0
+
+gts setbacks 1
+gts gunSelection 3
+
+gts allowSpectating 1
+gts spectateType 1
+gts allowFinalKillcam 1
+gts forceradar 1
+```
+
+---
+
+## Example rotations
+
+### Team Deathmatch rotation
+
+```cfg
+set sv_maprotation "execgts tdm.cfg map mp_raid map mp_hijacked map mp_village map mp_express"
+```
+
+### Free-for-all rotation
+
+```cfg
+set sv_maprotation "execgts dm.cfg map mp_raid map mp_hijacked map mp_village map mp_express"
+```
+
+### Party mode rotation
+
+```cfg
+set sv_maprotation "execgts sas.cfg map mp_nuketown_2020 execgts oic.cfg map mp_hijacked execgts gun.cfg map mp_village"
+```
+
+### Mixed mode rotation
+
+```cfg
+set sv_maprotation "execgts dm.cfg map mp_raid execgts tdm.cfg map mp_hijacked execgts sas.cfg map mp_nuketown_2020 execgts oic.cfg map mp_carrier execgts gun.cfg map mp_village"
+```
+
+---
+
 ## Useful map names
 
 Some common T6 Multiplayer map names:
 
-| Map | Internal name |
-|---|---|
-| Raid | `mp_raid` |
+| Map           | Internal name      |
+| ------------- | ------------------ |
+| Raid          | `mp_raid`          |
 | Nuketown 2025 | `mp_nuketown_2020` |
-| Standoff | `mp_village` |
-| Hijacked | `mp_hijacked` |
-| Carrier | `mp_carrier` |
-| Express | `mp_express` |
-| Slums | `mp_slums` |
-| Meltdown | `mp_meltdown` |
-| Overflow | `mp_overflow` |
-| Plaza | `mp_nightclub` |
-| Aftermath | `mp_la` |
-| Drone | `mp_drone` |
-| Cargo | `mp_dockside` |
-| Yemen | `mp_socotra` |
-| Turbine | `mp_turbine` |
+| Standoff      | `mp_village`       |
+| Hijacked      | `mp_hijacked`      |
+| Carrier       | `mp_carrier`       |
+| Express       | `mp_express`       |
+| Slums         | `mp_slums`         |
+| Meltdown      | `mp_meltdown`      |
+| Overflow      | `mp_overflow`      |
+| Plaza         | `mp_nightclub`     |
+| Aftermath     | `mp_la`            |
+| Drone         | `mp_drone`         |
+| Cargo         | `mp_dockside`      |
+| Yemen         | `mp_socotra`       |
+| Turbine       | `mp_turbine`       |
 
 ---
 
 ## Useful game modes
 
-| Mode | Config |
-|---|---|
-| Team Deathmatch | `tdm.cfg` |
-| Free-for-all | `dm.cfg` |
-| Sticks and Stones | `sas.cfg` |
+| Mode               | Config    |
+| ------------------ | --------- |
+| Team Deathmatch    | `tdm.cfg` |
+| Free-for-all       | `dm.cfg`  |
+| Sticks and Stones  | `sas.cfg` |
 | One in the Chamber | `oic.cfg` |
-| Gun Game | `gun.cfg` |
-
-Example rotation:
-
-```cfg
-set sv_maprotation "execgts dm.cfg map mp_raid execgts sas.cfg map mp_hijacked execgts gun.cfg map mp_village"
-```
+| Gun Game           | `gun.cfg` |
 
 ---
 
@@ -460,99 +667,6 @@ connect SERVER_IP:4976; password yourpassword
 ```
 
 Or they can enter the password from the Plutonium UI if prompted.
-
----
-
-## Optional: GSC scripts
-
-This Docker setup supports optional GSC scripts.
-
-Place scripts inside your server config folder:
-
-```txt
-servers/t6mp-basic/scripts/
-servers/t6mp-basic/scripts/mp/
-```
-
-Example:
-
-```txt
-servers/t6mp-basic/scripts/mapvote.gsc
-servers/t6mp-basic/scripts/mp/mapvote_mp_extend.gsc
-```
-
-The startup script copies them into the Plutonium storage folder inside the container.
-
----
-
-## Optional: Mapvote
-
-Mapvote is not enabled by default.
-
-A typical structure:
-
-```txt
-servers/t6mp-basic/
-├── dedicated.cfg
-├── gamesettings/
-│   ├── dm.cfg
-│   ├── tdm.cfg
-│   ├── sas.cfg
-│   ├── oic.cfg
-│   └── gun.cfg
-└── scripts/
-    ├── mapvote.gsc
-    └── mp/
-        └── mapvote_mp_extend.gsc
-```
-
-Example config block:
-
-```cfg
-//////////////////////////////////////////////////
-// Mapvote
-//////////////////////////////////////////////////
-
-set mapvote_enable 1
-set mapvote_debug 0
-
-set mapvote_maps "Raid:Nuketown:Standoff:Hijacked:Carrier:Express:Slums:Meltdown:Overflow:Plaza:Aftermath:Drone:Cargo:Yemen:Turbine"
-
-set mapvote_modes "FFA,dm:Sticks and Stones,sas:One in the Chamber,oic:Gun Game,gun"
-
-set mapvote_limits_maps 6
-set mapvote_limits_modes 4
-set mapvote_limits_max 10
-
-set mapvote_vote_time 20
-set mapvote_display_wait_time 1
-
-set mapvote_default_rotation_enable 0
-```
-
-Important note:
-
-Some mapvote scripts generate rotations like:
-
-```cfg
-exec sas.cfg map mp_hijacked
-```
-
-instead of:
-
-```cfg
-execgts sas.cfg map mp_hijacked
-```
-
-For that reason, this Docker setup copies `gamesettings/*.cfg` into multiple locations:
-
-```txt
-storage/t6/gamesettings/
-storage/t6/raw/
-storage/t6/
-```
-
-This helps both `execgts mode.cfg` and `exec mode.cfg` work correctly.
 
 ---
 
@@ -650,42 +764,19 @@ Do not commit `.env` to Git.
 
 ---
 
-## Git safety
-
-Recommended `.gitignore`:
-
-```gitignore
-.env
-game/
-plutonium/
-storage/
-logs/
-*.log
-*.bak
-*.tmp
-*.zip
-*.rar
-*.7z
-```
-
-Never commit:
-
-```txt
-server keys
-game files
-Plutonium binaries
-logs containing player IPs
-```
-
----
-
 ## Troubleshooting
 
 ### `SERVER_KEY is not configured`
 
 Your `.env` is missing a valid server key.
 
-Fix:
+Create or view server keys here:
+
+```txt
+https://platform.plutonium.pw/serverkeys
+```
+
+Then set:
 
 ```env
 SERVER_KEY_MP=your_real_key_here
@@ -753,7 +844,7 @@ docker compose logs t6mp | grep -Ei "sv_mapRotation|Setting map|map_rotate"
 
 ---
 
-### Map changes but game mode does not
+### Game mode does not change
 
 The mode config is probably not being executed.
 
@@ -772,30 +863,6 @@ couldn't exec sas.cfg
 couldn't exec oic.cfg
 couldn't exec gun.cfg
 ```
-
----
-
-### Heartbeat works but server does not appear in server browser
-
-Possible causes:
-
-- Port forwarding is incorrect
-- Firewall blocks UDP
-- Router does not support NAT loopback
-- ISP uses CG-NAT
-- You are searching for the wrong `sv_hostname`
-- Server browser filters hide empty/passworded servers
-- Server needs a few minutes to appear
-
-Check public IP:
-
-```bash
-curl ifconfig.me
-```
-
-Compare it with the WAN IP in your router.
-
-If they do not match, you may be behind CG-NAT.
 
 ---
 
@@ -845,7 +912,7 @@ It does not contain:
 Example:
 
 ```bash
-docker pull TU_USUARIO_DOCKERHUB/plutonium-t6-server:latest
+docker pull iglnierod/plutonium-t6-server:latest
 ```
 
 ---
@@ -905,7 +972,6 @@ Good contributions include:
 - safer startup checks
 - cleaner Docker Compose examples
 - troubleshooting notes
-- optional script examples
 
 Do not submit:
 

@@ -1,0 +1,46 @@
+services:
+  t6mp:
+    build: ../docker
+    image: plutonium-t6-server:local
+    container_name: plutonium-t6mp
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    environment:
+      SERVER_NAME: "Plutonium T6 MP Server"
+      GAME_MODE: "t6mp"
+      SERVER_CONFIG: "dedicated.cfg"
+      SERVER_KEY: "${SERVER_KEY_MP}"
+      SERVER_PORT: "${SERVER_PORT_MP:-4976}"
+    volumes:
+      - ../game:/game
+      - ../plutonium:/plutonium
+      - ../servers/t6mp-basic:/server-config
+      - t6mp_wine:/home/container/.wine
+    ports:
+      - "${SERVER_PORT_MP:-4976}:${SERVER_PORT_MP:-4976}/udp"
+
+  t6zm:
+    build: ../docker
+    image: plutonium-t6-server:local
+    container_name: plutonium-t6zm
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    environment:
+      SERVER_NAME: "Plutonium T6 Zombies Server"
+      GAME_MODE: "t6zm"
+      SERVER_CONFIG: "dedicated_zm.cfg"
+      SERVER_KEY: "${SERVER_KEY_ZM}"
+      SERVER_PORT: "${SERVER_PORT_ZM:-4977}"
+    volumes:
+      - ../game:/game
+      - ../plutonium:/plutonium
+      - ../servers/t6zm-tranzit:/server-config
+      - t6zm_wine:/home/container/.wine
+    ports:
+      - "${SERVER_PORT_ZM:-4977}:${SERVER_PORT_ZM:-4977}/udp"
+
+volumes:
+  t6mp_wine:
+  t6zm_wine:

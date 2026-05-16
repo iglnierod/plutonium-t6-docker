@@ -1,0 +1,23 @@
+services:
+  t6mp:
+    image: TU_USUARIO_DOCKERHUB/plutonium-t6-server:latest
+    container_name: plutonium-t6mp
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    environment:
+      SERVER_NAME: "Plutonium T6 MP Server"
+      GAME_MODE: "t6mp"
+      SERVER_CONFIG: "dedicated.cfg"
+      SERVER_KEY: "${SERVER_KEY_MP}"
+      SERVER_PORT: "${SERVER_PORT_MP:-4976}"
+    volumes:
+      - ./game:/game
+      - ./plutonium:/plutonium
+      - ./servers/t6mp-basic:/server-config
+      - t6mp_wine:/home/container/.wine
+    ports:
+      - "${SERVER_PORT_MP:-4976}:${SERVER_PORT_MP:-4976}/udp"
+
+volumes:
+  t6mp_wine:

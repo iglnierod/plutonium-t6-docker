@@ -1,0 +1,11 @@
+.env
+game/
+plutonium/
+storage/
+logs/
+*.logs
+*.bak
+*.tmp
+*.zip
+*.rar
+*.7z
